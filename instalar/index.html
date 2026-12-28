@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DexRepara</title>
+<meta name="description" content="Guías en video para celulares.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DexRepara"><meta property="og:title" content="DexRepara"><meta property="og:description" content="Guías en video para celulares.">
+<meta property="og:url" content="https://dexter1090.github.io/dexrepara-web/instalar/"><meta property="og:image" content="https://dexter1090.github.io/dexrepara-web/icono-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.json"><link rel="stylesheet" href="../estilo.css"><link rel="icon" href="../icono-180.png"><link rel="apple-touch-icon" href="../icono-180.png">
+<meta name="apple-mobile-web-app-title" content="DexRepara"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#150F26" media="(prefers-color-scheme: dark)">
+<script>/* Con la app ya instalada, el enlace pasa directo a la guía */
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)location.replace('../')</script>
+</head><body><main class="hoja" style="padding-bottom:calc(32px + var(--abajo))">
+<div class="cab"><a class="logo" href="../" aria-label="DexRepara"></a></div>
+
+<h1>Instala DexRepara</h1>
+<div class="filtros"><button data-s="ios" aria-pressed="true">iPhone</button><button data-s="and" aria-pressed="false">Android</button></div>
+<ol class="pasos" id="ios"><li>Abre esta página en Safari.</li><li>Toca Compartir. Si no lo ves, está en los tres puntos.</li><li>Elige «Agregar a inicio» y luego «Agregar».</li></ol>
+<ol class="pasos" id="and" hidden><li>Abre esta página en Chrome.</li><li>Toca los tres puntos de arriba.</li><li>Elige «Agregar a pantalla principal» y luego «Instalar».</li></ol>
+<button class="boton fuerte" id="poner" hidden>Instalar</button>
+<a class="enlace" href="../">Usarla sin instalar</a>
+</main><script>
+const pon=s=>{for(const b of document.querySelectorAll('[data-s]')){b.setAttribute('aria-pressed',b.dataset.s===s);document.getElementById(b.dataset.s).hidden=b.dataset.s!==s}};
+for(const b of document.querySelectorAll('[data-s]'))b.onclick=()=>pon(b.dataset.s);
+if(/Android/i.test(navigator.userAgent))pon('and');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=document.getElementById('poner');b.hidden=false;b.onclick=()=>{b.hidden=true;e.prompt()}});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
+</script></body></html>
