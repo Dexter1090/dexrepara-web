@@ -1,5 +1,5 @@
 /* Primero internet; si no hay, lo último guardado. Los videos nunca pasan por aquí. */
-const CAJA = 'dexrepara-0.2.0';
+const CAJA = 'dexrepara-0.2.1';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CAJA).then(c => c.addAll(['./', 'estilo.css', 'app.js', 'admin.js', 'guias.json', 'logo.svg', 'logo-oscuro.svg', 'letra/Regular.woff2', 'letra/Bold.woff2']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('dexrepara-') && x !== CAJA).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {

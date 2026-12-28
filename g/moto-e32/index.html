@@ -27,7 +27,7 @@ if(/Android/i.test(navigator.userAgent))pon('and');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=document.getElementById('poner');b.hidden=false;b.onclick=()=>{b.hidden=true;e.prompt()}});
 /* Enlace compartido de una guía: instalar/#moto-g54 */
 const id=location.hash.slice(1);
-if(/^[a-z0-9-]+$/.test(id))fetch('https://guias.dexrepara.workers.dev/guias').then(r=>r.json()).then(L=>{const g=L.find(x=>x.id===id);if(!g)return;const t=document.getElementById('guia'),v=document.getElementById('ver');
-t.href=v.href='../../#'+id;v.textContent='Solo ver esta guía';t.querySelector('img').src=g.foto;t.querySelector('b').textContent=g.modelo;t.querySelector('.gris').textContent='Guía en video · '+Math.floor(g.duracion/60)+':'+String(g.duracion%60).padStart(2,'0');t.hidden=false}).catch(()=>{});
+if(/^[a-z0-9-]+$/.test(id)){const v=document.getElementById('ver');v.href='../../#'+id;v.textContent='Solo ver esta guía';fetch('https://guias.dexrepara.workers.dev/guias').then(r=>r.json()).then(L=>{const g=L.find(x=>x.id===id);if(!g)return;const t=document.getElementById('guia');
+t.href=v.href;t.querySelector('img').src=g.foto;t.querySelector('b').textContent=g.modelo;t.querySelector('.gris').textContent='Guía en video · '+Math.floor(g.duracion/60)+':'+String(g.duracion%60).padStart(2,'0');t.hidden=false}).catch(()=>{})}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('../../sw.js').catch(()=>{});
 </script></body></html>
