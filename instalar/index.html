@@ -10,20 +10,24 @@
 <meta name="apple-mobile-web-app-title" content="DexRepara"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#150F26" media="(prefers-color-scheme: dark)">
 <script>/* Con la app ya instalada, el enlace pasa directo a la guía */
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)location.replace('../')</script>
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)location.replace('../'+location.hash)</script>
 </head><body><main class="hoja" style="padding-bottom:calc(32px + var(--abajo))">
 <div class="cab"><a class="logo" href="../" aria-label="DexRepara"></a></div>
-
+<a class="tarjeta" id="guia" hidden><span class="video" style="display:block"><img alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></span><p><b></b><br><span class="gris"></span></p></a>
 <h1>Instala DexRepara</h1>
 <div class="filtros"><button data-s="ios" aria-pressed="true">iPhone</button><button data-s="and" aria-pressed="false">Android</button></div>
 <ol class="pasos" id="ios"><li>Abre esta página en Safari.</li><li>Toca Compartir. Si no lo ves, está en los tres puntos.</li><li>Elige «Agregar a inicio» y luego «Agregar».</li></ol>
 <ol class="pasos" id="and" hidden><li>Abre esta página en Chrome.</li><li>Toca los tres puntos de arriba.</li><li>Elige «Agregar a pantalla principal» y luego «Instalar».</li></ol>
 <button class="boton fuerte" id="poner" hidden>Instalar</button>
-<a class="enlace" href="../">Usarla sin instalar</a>
+<a class="enlace" id="ver" href="../">Usarla sin instalar</a>
 </main><script>
 const pon=s=>{for(const b of document.querySelectorAll('[data-s]')){b.setAttribute('aria-pressed',b.dataset.s===s);document.getElementById(b.dataset.s).hidden=b.dataset.s!==s}};
 for(const b of document.querySelectorAll('[data-s]'))b.onclick=()=>pon(b.dataset.s);
 if(/Android/i.test(navigator.userAgent))pon('and');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=document.getElementById('poner');b.hidden=false;b.onclick=()=>{b.hidden=true;e.prompt()}});
+/* Enlace compartido de una guía: instalar/#moto-g54 */
+const id=location.hash.slice(1);
+if(/^[a-z0-9-]+$/.test(id))fetch('https://guias.dexrepara.workers.dev/guias').then(r=>r.json()).then(L=>{const g=L.find(x=>x.id===id);if(!g)return;const t=document.getElementById('guia'),v=document.getElementById('ver');
+t.href=v.href='../#'+id;v.textContent='Solo ver esta guía';t.querySelector('img').src=g.foto;t.querySelector('b').textContent=g.modelo;t.querySelector('.gris').textContent='Guía en video · '+Math.floor(g.duracion/60)+':'+String(g.duracion%60).padStart(2,'0');t.hidden=false}).catch(()=>{});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script></body></html>
